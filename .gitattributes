@@ -1,0 +1,32 @@
+# 统一换行符为 LF
+# Windows 全局 core.autocrlf=true 会把 checkout 出来的文本文件转成 CRLF，
+# Git Bash 执行 .sh 时会出现 `\r: command not found`。.gitattributes 的 eol 属性
+# 优先级高于 core.autocrlf，保证任何机器上仓库内容和工作区都是 LF。
+* text=auto eol=lf
+
+# 明确声明脚本文本（避免 git 把无扩展名/特殊文件误判为二进制）
+*.sh            text eol=lf
+*.py            text eol=lf
+*.md            text eol=lf
+*.txt           text eol=lf
+*.json          text eol=lf
+*.jsonl         text eol=lf
+*.toml          text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.jinja         text eol=lf
+*.service       text eol=lf
+*.env.example   text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# 二进制：不做换行转换
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.zip           binary
+*.exe           binary
+*.pyc           binary
+*.safetensors   binary
+*.gguf          binary

@@ -1,0 +1,41 @@
+# 凭据与密钥：绝对不要提交
+secrets/*.env
+!secrets/*.env.example
+*.pem
+*.key
+*.crt
+id_rsa*
+
+# 本地生成的 HTTPS 证书链（含 CA 私钥，勿提交）
+secrets/certs/
+
+# 阿里云 CLI 配置
+.aliyun/
+# 项目内生成的 aliyun CLI profile（含密钥，勿提交）
+secrets/.aliyun/
+# 项目内自带的 aliyun CLI 二进制（脚本自动下载到 .tools/）
+.tools/
+
+# 运行时产物
+runs/
+results/
+logs/
+*.log
+server.log
+
+# 大模型权重（不要打进仓库）
+models/
+*.gguf
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地工作记忆（含实例 ID / 公网 IP 等环境细节，不入库；目录本身保留）
+.workbuddy/
+
+# 代理的运行时 API 快照：由 23_sync_api_snapshot.sh 生成，目录由 .gitkeep 保留
+app/config/*.json

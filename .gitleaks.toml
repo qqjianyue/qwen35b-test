@@ -1,0 +1,45 @@
+# gitleaks 配置（v8.x）
+# 用法见 scripts/local/gitleaks_scan.sh
+#
+# 设计原则：
+#   1. 沿用 gitleaks 默认规则（覆盖常见云厂商 key / 私钥 / 通用 api key）。
+#   2. allowlist 只排除「设计上就存放凭据或运行产物、且已被 .gitignore 排除」的目录，
+#      不让第三方库的测试样例污染结果；这些目录里的真实凭据若被复制到别处仍会被抓到。
+#   3. 追加本项目特有的两条规则：阿里云 AccessKey Secret、自建 vLLM API Key。
+#      默认规则对 `ALIYUN_ACCESS_KEY_SECRET=xxx` 这种无引号赋值并不总能命中。
+
+title = "qwen4-test gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "本项目已知存放凭据/运行产物的目录（均已被 .gitignore 排除）"
+paths = [
+  '''(^|/)\.tools/''',
+  '''(^|/)secrets/''',
+  '''(^|/)results/''',
+  '''(^|/)runs/''',
+  '''(^|/)logs/''',
+  '''(^|/)\.workbuddy/''',
+  '''\.log$''',
+]
+
+# 文档/示例里的占位值不是真凭据。
+regexes = [
+  '''(?i)(placeholder|<hidden>|your[-_]?key|replace[-_]?me|替换|unused|EXAMPLE_KEY)''',
+]
+
+[[rules]]
+id = "aliyun-access-key-secret"
+description = "阿里云 AccessKey Secret（本项目的 ALIYUN_ACCESS_KEY_SECRET= 赋值格式）"
+regex = '''(?i)\b(?:ALIYUN_)?ACCESS_KEY_SECRET\s*=\s*["']?([A-Za-z0-9]{20,})["']?'''
+secretGroup = 1
+tags = ["key", "aliyun"]
+
+[[rules]]
+id = "qwen4-vllm-api-key"
+description = "自建 vLLM / 智能体 API Key（SELF_API_KEY / VLLM_API_KEY 赋值）"
+regex = '''(?i)\b(?:SELF|VLLM)_API_KEY\s*=\s*["']?([A-Za-z0-9_\-]{32,})["']?'''
+secretGroup = 1
+tags = ["key", "vllm"]

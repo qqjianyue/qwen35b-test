@@ -1,0 +1,13 @@
+{"id": "math-01", "category": "数学", "prompt": "一个长方形的长是 14 米，宽是 9 米。它的面积是多少？请给出计算过程，并把最终数值写在 \\boxed{} 里。", "checker": {"type": "boxed", "expected": "126"}}
+{"id": "math-02", "category": "数学", "prompt": "一支笔 3 元，一本本子 7 元。买 4 支笔和 3 本本子一共多少钱？请把最终答案写在 \\boxed{} 里。", "checker": {"type": "boxed", "expected": "33"}}
+{"id": "math-03", "category": "数学", "prompt": "小明有 120 元，买了 3 套相同的衣服后还剩 15 元。每套衣服多少钱？把最终答案写在 \\boxed{} 里。", "checker": {"type": "boxed", "expected": "35"}}
+{"id": "math-04", "category": "数学", "prompt": "一个水池每分钟注入 8 升水，同时每分钟排出 3 升水。现在是空的，多少分钟后能装满 100 升？请把最终答案写在 \\boxed{} 里。", "checker": {"type": "boxed", "expected": "20"}}
+{"id": "instr-json-01", "category": "指令遵循", "prompt": "只输出一个 JSON 对象，包含两个键：name（字符串）和 age（整数）。人名用「张三」，年龄用 30。不要输出任何其它文字，不要用 markdown 代码块。", "checker": {"type": "json", "required_keys": ["name", "age"]}}
+{"id": "instr-lines-01", "category": "指令遵循", "prompt": "用恰好 3 行回答，每行必须以「1.」「2.」「3.」开头，分别解释：prefill、decode、KV cache。不要输出其它内容。", "checker": {"type": "regex", "pattern": "1\\..*\\n2\\..*\\n3\\."}}
+{"id": "instr-case-01", "category": "指令遵循", "prompt": "把下面这句话全部转成大写并原样输出，不要加任何符号：hello world", "checker": {"type": "contains", "must_contain": ["HELLO WORLD"]}}
+{"id": "instr-noword-01", "category": "指令遵循", "prompt": "回答下面问题，只用一个词作答，不要加标点：法国的首都是哪里？", "checker": {"type": "contains", "must_contain": ["巴黎"]}}
+{"id": "code-py-01", "category": "代码", "prompt": "写一个 Python 函数 `def is_palindrome(s: str) -> bool` 判断字符串是否为回文（忽略大小写和非字母字符）。只输出一个 markdown 代码块。", "checker": {"type": "regex", "pattern": "```python"}}
+{"id": "code-py-02", "category": "代码", "prompt": "用一行 Python 代码，计算列表 [3, 1, 4, 1, 5] 的最大值并打印。只输出代码，不要解释。", "checker": {"type": "regex", "pattern": "max\\("}}
+{"id": "code-sql-01", "category": "代码", "prompt": "写一条 SQL：从表 orders 中统计每个 customer_id 的订单数，按订单数降序排列。只输出 SQL 代码块。", "checker": {"type": "regex", "pattern": "(?i)select[\\s\\S]*customer_id[\\s\\S]*count"}}
+{"id": "tool-weather-01", "category": "工具调用", "prompt": "帮我查一下上海今天的天气。你必须使用提供的工具来查询，不要直接编造。", "tools": [{"type": "function", "function": {"name": "get_weather", "description": "查询指定城市当前天气", "parameters": {"type": "object", "properties": {"city": {"type": "string", "description": "城市名"}}, "required": ["city"]}}}], "checker": {"type": "tool", "tool_name": "get_weather"}}
+{"id": "tool-calc-01", "category": "工具调用", "prompt": "用计算器工具算一下 1234 乘以 5678 等于多少。必须调用工具。", "tools": [{"type": "function", "function": {"name": "calculator", "description": "计算两个数的乘积", "parameters": {"type": "object", "properties": {"a": {"type": "number"}, "b": {"type": "number"}}, "required": ["a", "b"]}}}], "checker": {"type": "tool", "tool_name": "calculator"}}

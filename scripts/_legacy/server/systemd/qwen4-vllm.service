@@ -1,0 +1,37 @@
+[Unit]
+Description=Qwen4-35B-A3B vLLM service
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/data
+Environment="PATH=/data/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="VLLM_API_KEY=${VLLM_API_KEY}"
+# 等待数据盘挂载（抢占式实例重建后数据盘挂载会晚于 systemd 就绪）
+ExecStartPre=/bin/bash -c 'until mountpoint -q /data; do echo "waiting for /data ..."; sleep 5; done'
+ExecStart=/data/venv/bin/vllm serve /data/models/Qwen4-35B-A3B-AWQ-INT4-W4A16-ASYM-ngram-FP8 \
+  --served-model-name qwen4-35b-a3b \
+  --trust-remote-code \
+  --host 0.0.0.0 \
+  --port 8000 \
+  --max-model-len 32768 \
+  --gpu-memory-utilization 0.90 \
+  --kv-cache-dtype fp8 \
+  --max-num-seqs 32 \
+  --max-num-batched-tokens 8192 \
+  --max-cudagraph-capture-size 256 \
+  --reasoning-parser qwen4 \
+  --tool-call-parser qwen4 \
+  --enable-auto-tool-choice \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":1}'
+Restart=on-failure
+RestartSec=20
+StandardOutput=append:/data/logs/vllm_autostart.log
+StandardError=append:/data/logs/vllm_autostart.log
+TimeoutStartSec=1800
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

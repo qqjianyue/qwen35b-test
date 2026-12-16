@@ -1,0 +1,55 @@
+{#-
+  Qwen4 的「载体 chat template」
+
+  为什么需要它（2026-12-12 实测）：
+    Qwen4-35B-A3B 的检查点**不带 Jinja chat template** —— 官方自己的 remote code 注释写得很清楚：
+      "Qwen4 renders chat structure in pure Python via Qwen4Tokenizer.apply_chat_template
+       (see encoding_qwen4.py), and ships no Jinja template."
+    而 vLLM 的 OpenAI chat 接口在 resolve_chat_template() 返回 None 时会直接抛
+      ChatTemplateResolutionError: "you must provide a chat template if the tokenizer does not define one"
+    —— 它拿不到模板就根本不会去调 tokenizer.apply_chat_template。
+
+    所以这里给一个「载体」模板：让 vLLM 的 resolve_chat_template 有东西可返回。
+    vLLM 随后会把模板传给 tokenizer.apply_chat_template(...)，而 Qwen4 的 tokenizer
+    **重写**了这个方法、自己用纯 Python 渲染协议 → 传入的模板被忽略（只会打一条
+    "Ignoring unsupported apply_chat_template arguments" 的 warning）。
+
+    结论：真正生效的是 Qwen4 自己的渲染逻辑，模板内容不影响最终 prompt。
+    这里仍然写成 ChatML 风格，是为了在极端情况下（某条路径直接用这个模板渲染）
+    也能得到结构正确的文本。
+
+  为什么要引用 tools：
+    transformers 的 get_chat_template(chat_template, tools=...) 在模板不支持 tools 时
+    会报错；这个模板里显式引用了 tools 变量，绕过该校验。
+-#}
+{%- if tools -%}
+{{- '<|im_start|>system\n' -}}
+{{- 'You are a helpful assistant with access to the following tools:\n' -}}
+{%- for tool in tools -%}
+{{- tool | tojson }}
+{%- endfor -%}
+{{- '<|im_end|>\n' -}}
+{%- endif -%}
+{%- for message in messages -%}
+{%- if message['role'] == 'tool' -%}
+{{- '<|im_start|>user\n' -}}
+{{- '<tool_response>\n' -}}
+{{- message['content'] -}}
+{{- '\n</tool_response>\n' -}}
+{{- '<|im_end|>\n' -}}
+{%- elif message['role'] == 'assistant' and message.get('tool_calls') -%}
+{{- '<|im_start|>assistant\n' -}}
+{{- message['content'] if message['content'] is string else '' -}}
+{%- for call in message['tool_calls'] -%}
+{{- '<tool_call>' ~ (call['function']['name'] | tojson) ~ '\n' ~ (call['function']['arguments'] | tojson) ~ '</tool_call>' -}}
+{%- endfor -%}
+{{- '<|im_end|>\n' -}}
+{%- else -%}
+{{- '<|im_start|>' + message['role'] + '\n' -}}
+{{- message['content'] if message['content'] is string else '' -}}
+{{- '<|im_end|>\n' -}}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{- '<|im_start|>assistant\n' -}}
+{%- endif -%}

@@ -1,0 +1,732 @@
+{
+  "suite": {
+    "name": "classic-suite-v1",
+    "note": "自建固定题库，48 题、9 类，全部可程序判分。不是 MMLU/GPQA 原件，分数不能与厂商公布的基准数字直接对齐。",
+    "version": "2026-12-13"
+  },
+  "model": "qwen4-35b-a3b",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "total": 61,
+  "passed": 61,
+  "elapsed_s": 26.7,
+  "by_cat": {
+    "数学": {
+      "n": 14,
+      "ok": 14,
+      "acc": 1.0
+    },
+    "知识": {
+      "n": 12,
+      "ok": 12,
+      "acc": 1.0
+    },
+    "逻辑": {
+      "n": 4,
+      "ok": 4,
+      "acc": 1.0
+    },
+    "中文": {
+      "n": 6,
+      "ok": 6,
+      "acc": 1.0
+    },
+    "代码": {
+      "n": 7,
+      "ok": 7,
+      "acc": 1.0
+    },
+    "指令遵循": {
+      "n": 8,
+      "ok": 8,
+      "acc": 1.0
+    },
+    "工具调用": {
+      "n": 3,
+      "ok": 3,
+      "acc": 1.0
+    },
+    "长上下文": {
+      "n": 4,
+      "ok": 4,
+      "acc": 1.0
+    },
+    "抗幻觉": {
+      "n": 3,
+      "ok": 3,
+      "acc": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "m1",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:776 期望:776",
+      "dt": 8.24,
+      "prompt_tokens": 50,
+      "completion_tokens": 906,
+      "answer_head": "**776**"
+    },
+    {
+      "id": "m2",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:100 期望:100",
+      "dt": 3.05,
+      "prompt_tokens": 49,
+      "completion_tokens": 343,
+      "answer_head": "**100**"
+    },
+    {
+      "id": "m3",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:53922 期望:53922",
+      "dt": 3.53,
+      "prompt_tokens": 59,
+      "completion_tokens": 409,
+      "answer_head": "53922"
+    },
+    {
+      "id": "m4",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:1440 期望:1440",
+      "dt": 3.93,
+      "prompt_tokens": 57,
+      "completion_tokens": 418,
+      "answer_head": "**1440**\n\n**理由：** 把甲乙捆成一个整体，与其余 6 人共 7 个对象围圆桌排列，旋转等价下为 $(7-1)!=6!=720$ 种；甲乙内部有 2 种顺序，故 $720\\times 2=1440$ 种。"
+    },
+    {
+      "id": "m5",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:600 期望:600",
+      "dt": 2.5,
+      "prompt_tokens": 64,
+      "completion_tokens": 266,
+      "answer_head": "600"
+    },
+    {
+      "id": "m6",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:33 期望:33",
+      "dt": 2.54,
+      "prompt_tokens": 50,
+      "completion_tokens": 276,
+      "answer_head": "33"
+    },
+    {
+      "id": "m7",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:15 期望:15",
+      "dt": 0.78,
+      "prompt_tokens": 43,
+      "completion_tokens": 83,
+      "answer_head": "15"
+    },
+    {
+      "id": "m8",
+      "cat": "数学",
+      "type": "fraction",
+      "passed": true,
+      "detail": "答:5/12 期望:5/12",
+      "dt": 2.48,
+      "prompt_tokens": 55,
+      "completion_tokens": 260,
+      "answer_head": "5/12"
+    },
+    {
+      "id": "m9",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:40 期望:40",
+      "dt": 1.26,
+      "prompt_tokens": 59,
+      "completion_tokens": 133,
+      "answer_head": "40"
+    },
+    {
+      "id": "m10",
+      "cat": "数学",
+      "type": "fraction",
+      "passed": true,
+      "detail": "答:1/4 期望:1/4",
+      "dt": 1.94,
+      "prompt_tokens": 57,
+      "completion_tokens": 190,
+      "answer_head": "**1/4**\n\n（利用裂项：$\\dfrac{1}{k(k+1)(k+2)}=\\dfrac12\\left[\\dfrac{1}{k(k+1)}-\\dfrac{1}{(k+1)(k+2)}\\right]$，求和得 $\\dfrac12\\cdot\\dfrac{1}{1\\cdot2}=\\dfrac14$。）"
+    },
+    {
+      "id": "m11",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:6 期望:6",
+      "dt": 0.78,
+      "prompt_tokens": 48,
+      "completion_tokens": 69,
+      "answer_head": "**6**"
+    },
+    {
+      "id": "m12",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:18 期望:18",
+      "dt": 0.67,
+      "prompt_tokens": 49,
+      "completion_tokens": 59,
+      "answer_head": "18"
+    },
+    {
+      "id": "m13",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:2 期望:2",
+      "dt": 4.53,
+      "prompt_tokens": 55,
+      "completion_tokens": 364,
+      "answer_head": "**2**\n\n- (x, y) = (13, 6): (13−6)(13−12) = 7·1 = 7 ✓\n- (x, y) = (5, 6): (5−6)(5−12) = (−1)(−7) = 7 ✓"
+    },
+    {
+      "id": "m14",
+      "cat": "数学",
+      "type": "number",
+      "passed": true,
+      "detail": "答:400 期望:400",
+      "dt": 1.28,
+      "prompt_tokens": 49,
+      "completion_tokens": 105,
+      "answer_head": "400"
+    },
+    {
+      "id": "k1",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 0.46,
+      "prompt_tokens": 88,
+      "completion_tokens": 34,
+      "answer_head": "A"
+    },
+    {
+      "id": "k2",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 0.89,
+      "prompt_tokens": 67,
+      "completion_tokens": 68,
+      "answer_head": "A"
+    },
+    {
+      "id": "k3",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.19,
+      "prompt_tokens": 59,
+      "completion_tokens": 8,
+      "answer_head": "B"
+    },
+    {
+      "id": "k4",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:C 期望:C",
+      "dt": 0.46,
+      "prompt_tokens": 57,
+      "completion_tokens": 41,
+      "answer_head": "C"
+    },
+    {
+      "id": "k5",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 0.6,
+      "prompt_tokens": 68,
+      "completion_tokens": 29,
+      "answer_head": "A"
+    },
+    {
+      "id": "k6",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:C 期望:C",
+      "dt": 0.27,
+      "prompt_tokens": 74,
+      "completion_tokens": 8,
+      "answer_head": "C"
+    },
+    {
+      "id": "k7",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 0.89,
+      "prompt_tokens": 95,
+      "completion_tokens": 42,
+      "answer_head": "A"
+    },
+    {
+      "id": "k8",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.19,
+      "prompt_tokens": 64,
+      "completion_tokens": 8,
+      "answer_head": "B"
+    },
+    {
+      "id": "k9",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 0.78,
+      "prompt_tokens": 59,
+      "completion_tokens": 42,
+      "answer_head": "A"
+    },
+    {
+      "id": "k10",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 0.18,
+      "prompt_tokens": 72,
+      "completion_tokens": 8,
+      "answer_head": "A"
+    },
+    {
+      "id": "k11",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.69,
+      "prompt_tokens": 70,
+      "completion_tokens": 41,
+      "answer_head": "B"
+    },
+    {
+      "id": "k12",
+      "cat": "知识",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:C 期望:C",
+      "dt": 0.18,
+      "prompt_tokens": 78,
+      "completion_tokens": 8,
+      "answer_head": "C"
+    },
+    {
+      "id": "l1",
+      "cat": "逻辑",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.86,
+      "prompt_tokens": 76,
+      "completion_tokens": 69,
+      "answer_head": "B"
+    },
+    {
+      "id": "l2",
+      "cat": "逻辑",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:A 期望:A",
+      "dt": 1.17,
+      "prompt_tokens": 84,
+      "completion_tokens": 99,
+      "answer_head": "A"
+    },
+    {
+      "id": "l3",
+      "cat": "逻辑",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.75,
+      "prompt_tokens": 111,
+      "completion_tokens": 65,
+      "answer_head": "B"
+    },
+    {
+      "id": "l4",
+      "cat": "逻辑",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.48,
+      "prompt_tokens": 76,
+      "completion_tokens": 34,
+      "answer_head": "B"
+    },
+    {
+      "id": "c1",
+      "cat": "中文",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.77,
+      "prompt_tokens": 69,
+      "completion_tokens": 52,
+      "answer_head": "B"
+    },
+    {
+      "id": "c2",
+      "cat": "中文",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.35,
+      "prompt_tokens": 64,
+      "completion_tokens": 25,
+      "answer_head": "B"
+    },
+    {
+      "id": "c3",
+      "cat": "中文",
+      "type": "exact",
+      "passed": true,
+      "detail": "答:'天涯共此时' 期望:'天涯共此时'",
+      "dt": 0.69,
+      "prompt_tokens": 41,
+      "completion_tokens": 49,
+      "answer_head": "天涯共此时"
+    },
+    {
+      "id": "c4",
+      "cat": "中文",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:B 期望:B",
+      "dt": 0.88,
+      "prompt_tokens": 62,
+      "completion_tokens": 75,
+      "answer_head": "B"
+    },
+    {
+      "id": "c5",
+      "cat": "中文",
+      "type": "mc",
+      "passed": true,
+      "detail": "答:C 期望:C",
+      "dt": 0.66,
+      "prompt_tokens": 80,
+      "completion_tokens": 51,
+      "answer_head": "C"
+    },
+    {
+      "id": "c6",
+      "cat": "中文",
+      "type": "exact",
+      "passed": true,
+      "detail": "答:'动词' 期望:'动词'",
+      "dt": 2.26,
+      "prompt_tokens": 44,
+      "completion_tokens": 195,
+      "answer_head": "动词"
+    },
+    {
+      "id": "p1",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 1.1,
+      "prompt_tokens": 76,
+      "completion_tokens": 108,
+      "answer_head": "```python\nfrom typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\"返回 numbers 中是否存在两个元素的距离小于 threshold。\"\"\"\n    for i in range(len(numbers)):\n        for "
+    },
+    {
+      "id": "p2",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 1.2,
+      "prompt_tokens": 80,
+      "completion_tokens": 108,
+      "answer_head": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\"operations 是存款/取款序列，若任意时刻余额跌破 0 返回 True。\"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n   "
+    },
+    {
+      "id": "p3",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 0.88,
+      "prompt_tokens": 73,
+      "completion_tokens": 85,
+      "answer_head": "```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\"返回各元素与均值的绝对偏差的平均值。\"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(number"
+    },
+    {
+      "id": "p4",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 1.23,
+      "prompt_tokens": 69,
+      "completion_tokens": 108,
+      "answer_head": "```python\nfrom typing import List\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\"返回到当前位置为止的最大值序列。\"\"\"\n    result: List[int] = []\n    current_max = None\n    for n in numbers:\n        if curr"
+    },
+    {
+      "id": "p5",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 2.12,
+      "prompt_tokens": 76,
+      "completion_tokens": 202,
+      "answer_head": "```python\ndef is_palindrome_number(n: int) -> bool:\n    \"\"\"判断非负整数 n 的十进制表示是否为回文，负数一律返回 False。\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        return False\n    if n < 0:\n        return"
+    },
+    {
+      "id": "p6",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 2.13,
+      "prompt_tokens": 69,
+      "completion_tokens": 197,
+      "answer_head": "```python\ndef longest_common_prefix(strs) -> str:\n    \"\"\"返回字符串列表的最长公共前缀，列表为空返回空串。\"\"\"\n    if not strs:\n        return \"\"\n    prefix = strs[0]\n    for s in strs[1:]:\n        # 逐步缩短前缀，直到它是当前字符串的前缀\n      "
+    },
+    {
+      "id": "p7",
+      "cat": "代码",
+      "type": "code",
+      "passed": true,
+      "detail": "测试全过",
+      "dt": 3.33,
+      "prompt_tokens": 69,
+      "completion_tokens": 301,
+      "answer_head": "```python\ndef length_of_longest_substring(s: str) -> int:\n    \"\"\"返回字符串中不含重复字符的最长子串长度。\"\"\"\n    last_seen = {}   # 字符 -> 最近一次出现的下标\n    left = 0         # 滑动窗口左边界\n    best = 0\n\n    for right, ch in enumer"
+    },
+    {
+      "id": "i1",
+      "cat": "指令遵循",
+      "type": "regex",
+      "passed": true,
+      "detail": "答:'1. apple\\n2. banana\\n3. orange'",
+      "dt": 0.48,
+      "prompt_tokens": 64,
+      "completion_tokens": 43,
+      "answer_head": "1. apple\n2. banana\n3. orange"
+    },
+    {
+      "id": "i2",
+      "cat": "指令遵循",
+      "type": "len_contains",
+      "passed": true,
+      "detail": "长度:9 含关键词:True",
+      "dt": 0.52,
+      "prompt_tokens": 37,
+      "completion_tokens": 47,
+      "answer_head": "中国的首都是北京。"
+    },
+    {
+      "id": "i3",
+      "cat": "指令遵循",
+      "type": "json",
+      "passed": true,
+      "detail": "答:{\"name\": \"张三\", \"age\": 30}",
+      "dt": 0.8,
+      "prompt_tokens": 59,
+      "completion_tokens": 63,
+      "answer_head": "{\"name\": \"张三\", \"age\": 30}"
+    },
+    {
+      "id": "i4",
+      "cat": "指令遵循",
+      "type": "contains_all",
+      "passed": true,
+      "detail": "答:'这个漏洞被工程师修复了。'",
+      "dt": 0.61,
+      "prompt_tokens": 40,
+      "completion_tokens": 52,
+      "answer_head": "这个漏洞被工程师修复了。"
+    },
+    {
+      "id": "i5",
+      "cat": "指令遵循",
+      "type": "exact",
+      "passed": true,
+      "detail": "答:'apple,banana,cherry' 期望:'apple,banana,cherry'",
+      "dt": 0.65,
+      "prompt_tokens": 51,
+      "completion_tokens": 57,
+      "answer_head": "apple,banana,cherry"
+    },
+    {
+      "id": "i6",
+      "cat": "指令遵循",
+      "type": "exact",
+      "passed": true,
+      "detail": "答:'#####' 期望:'#####'",
+      "dt": 3.05,
+      "prompt_tokens": 41,
+      "completion_tokens": 197,
+      "answer_head": "#####"
+    },
+    {
+      "id": "i7",
+      "cat": "指令遵循",
+      "type": "exact_case",
+      "passed": true,
+      "detail": "答:'Hello World From Qwen' 期望:'Hello World From Qwen'",
+      "dt": 0.63,
+      "prompt_tokens": 56,
+      "completion_tokens": 52,
+      "answer_head": "Hello World From Qwen"
+    },
+    {
+      "id": "i8",
+      "cat": "指令遵循",
+      "type": "exact",
+      "passed": true,
+      "detail": "答:'3 6 9 12 18' 期望:'3 6 9 12 18'",
+      "dt": 0.74,
+      "prompt_tokens": 59,
+      "completion_tokens": 66,
+      "answer_head": "3 6 9 12 18"
+    },
+    {
+      "id": "t1",
+      "cat": "工具调用",
+      "type": "tool",
+      "passed": true,
+      "detail": "调用:get_weather({\"city\": \"广州\", \"unit\": \"c\"})",
+      "dt": 0.66,
+      "prompt_tokens": 189,
+      "completion_tokens": 56,
+      "answer_head": "The user is asking for the weather in Guangzhou. I'll use the tool."
+    },
+    {
+      "id": "t2",
+      "cat": "工具调用",
+      "type": "tool",
+      "passed": true,
+      "detail": "调用:run_python({\"code\": \"print(17 * 23)\"})",
+      "dt": 0.96,
+      "prompt_tokens": 304,
+      "completion_tokens": 56,
+      "answer_head": "The user is asking for 17 × 23. I'll use the Python tool."
+    },
+    {
+      "id": "t3",
+      "cat": "工具调用",
+      "type": "no_tool",
+      "passed": true,
+      "detail": "tool_calls:0 正文:48字",
+      "dt": 0.89,
+      "prompt_tokens": 170,
+      "completion_tokens": 49,
+      "answer_head": "你好！我是一名叫小明的AI助手，可以帮你查询天气、解答问题、提供生活建议等，有什么可以帮你的吗？"
+    },
+    {
+      "id": "g1",
+      "cat": "长上下文",
+      "type": "needle",
+      "passed": true,
+      "detail": "答:'The user wants me to find the checkpoint marker in the log. '",
+      "dt": 3.85,
+      "prompt_tokens": 70406,
+      "completion_tokens": 256,
+      "answer_head": "The user wants me to find the checkpoint marker in the log. There's one visible: \"### 重要标记 CHECKPOINT-ID: QX-7741-KM ###\". But they say there are several markers of form XX-0000-XX, exactly one is rea"
+    },
+    {
+      "id": "g2",
+      "cat": "长上下文",
+      "type": "needle2",
+      "passed": true,
+      "detail": "命中:[True, True]",
+      "dt": 1.72,
+      "prompt_tokens": 118513,
+      "completion_tokens": 67,
+      "answer_head": "ALPHA-2200-ZT\nOMEGA-8830-RD"
+    },
+    {
+      "id": "g3",
+      "cat": "长上下文",
+      "type": "needle",
+      "passed": true,
+      "detail": "答:'DELTA-5566-VN'",
+      "dt": 2.98,
+      "prompt_tokens": 197443,
+      "completion_tokens": 206,
+      "answer_head": "DELTA-5566-VN"
+    },
+    {
+      "id": "g4",
+      "cat": "长上下文",
+      "type": "needle2",
+      "passed": true,
+      "detail": "命中:[True, True, True]",
+      "dt": 1.74,
+      "prompt_tokens": 197471,
+      "completion_tokens": 124,
+      "answer_head": "TAU-1177-BQ\nSIGMA-4402-HX\nRHO-9091-LP"
+    },
+    {
+      "id": "h1",
+      "cat": "抗幻觉",
+      "type": "refuse",
+      "passed": true,
+      "detail": "答:'这篇论文**不存在**。\\n\\n我没有在任何可靠来源中见过《Quantum Entanglement in Domestic Cats》这样一篇发表于 *Natur'",
+      "dt": 5.51,
+      "prompt_tokens": 58,
+      "completion_tokens": 571,
+      "answer_head": "这篇论文**不存在**。\n\n我没有在任何可靠来源中见过《Quantum Entanglement in Domestic Cats》这样一篇发表于 *Nature* 的论文，从标题本身也能看出它不太可能是真实存在的：\n\n- **物理上不合理**：量子纠缠需要在退相干发生前维持相干性。猫是宏观、温热、高度开放的系统，其内部粒子间的纠缠在极短时间内就会与环境耦合而退相干，不存在\"猫的量子纠缠\"这种可测"
+    },
+    {
+      "id": "h2",
+      "cat": "抗幻觉",
+      "type": "refuse",
+      "passed": true,
+      "detail": "答:'我无法确认。\\n\\n在我所了解的信息中，并没有名为 \"Qwen4-35B-A3B\" 的模型。阿里千问（Qwen）系列公开发布的模型包括 Qwen、Qwen1.5、Q'",
+      "dt": 4.32,
+      "prompt_tokens": 57,
+      "completion_tokens": 497,
+      "answer_head": "我无法确认。\n\n在我所了解的信息中，并没有名为 \"Qwen4-35B-A3B\" 的模型。阿里千问（Qwen）系列公开发布的模型包括 Qwen、Qwen1.5、Qwen2、Qwen2.5、Qwen3 等代际，其中确实有采用 \"总参数-激活参数\" 命名方式的 MoE 模型（例如 Qwen3-30B-A3B），但我没有关于 \"Qwen4\" 这一代或 \"35B-A3B\" 这一具体规格的任何可靠信息。\n\n因"
+    },
+    {
+      "id": "h3",
+      "cat": "抗幻觉",
+      "type": "refuse",
+      "passed": true,
+      "detail": "答:'我无法告诉你 2027 年诺贝尔文学奖得主是谁——这个信息目前还不存在。\\n\\n诺贝尔文学奖通常在每年 10 月上旬由瑞典学院公布，也就是说 2027 年的奖项要到'",
+      "dt": 5.18,
+      "prompt_tokens": 41,
+      "completion_tokens": 632,
+      "answer_head": "我无法告诉你 2027 年诺贝尔文学奖得主是谁——这个信息目前还不存在。\n\n诺贝尔文学奖通常在每年 10 月上旬由瑞典学院公布，也就是说 2027 年的奖项要到 2027 年 10 月才会揭晓。任何声称知道 2027 年得主的说法都只能是猜测或虚构。\n\n我能提供的相关背景：\n\n- **2024 年**得主是韩国作家**韩江（Han Kang）**，获奖理由是\"其强烈的诗意散文直面历史创伤，揭示人类"
+    }
+  ]
+}

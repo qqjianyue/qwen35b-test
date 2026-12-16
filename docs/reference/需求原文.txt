@@ -1,0 +1,140 @@
+原始请求：
+我想测试qwen4-35b-a3b在模拟消费级显卡上运行的性能，按照其它测评的分析，权重量化最小去到q4bit就好，进一步量化会影响质量，ngram可以放在内存对性能影响不会太大，kv cache量化到8bit或者如果支持NVFP4‌也可以用NVFP4‌，我觉得可以如下计划，请建议和优化方案：
+1， 选定一个便宜方便的网上gpu主机租用平台， 例如阿里百炼，还有什么优惠便宜的， 我想模拟实际消费级显卡上跑的性能， 例如rtx 8000 48gb, rtx tesla a16 64gb, rtx 4080s 32gb之类的
+结论：
+阿里云的gpu实例
+a.在cn-hangzhou-b,cn-hangzhou-k,cn-hangzhou-j 使用抢占式或者按量使用的L20 gpu 48gb显存实例
+b.使用intel/amd的cpu都可以，ecs.gn8ia.2xlarge，ecs.gn8ia.4xlarge，ecs.gn8is.2xlarge，ecs.gn8is.4xlarge
+c.模型通常超过10GB比较大，优先modelscope下载，没有的话到hg-mirror下载已经是较快的方案，可以下载好提前放到bucket比较划算
+
+2， 针对这个平台编写搭建方案和脚本，需要提前准备的输入或者手工步骤列出来，例如购买过程，获取使用token/key之类
+加强：
+a.在定义的阿里云可用区上列举当前可用的抢断式实例和价钱 ecs.gn8ia.2xlarge，ecs.gn8ia.4xlarge，ecs.gn8is.2xlarge，ecs.gn8is.4xlarge，然后选择最便宜的那个
+b.如果没有现有EIP的话，就要即时申请一个按量计算的EIP(只要offline一阵子，就要0.02元/天IP占用费)，带宽峰值调到200Mbps， EIP的销毁在停止或者销毁机器的时候提醒要不要一并销毁
+c.EESD系统盘100GB， 性能设置成PL1
+d.实例开放SSH，并且绑定密钥对qwen4-20261212，安全组端口22要开放只给我的公共出口IP（公共出口IP是要即场获取的，以免动态变化了）
+e.对于一些依赖的组件如果不存在需要相应创建，例如vpc交换机，IAM access之类
+
+3， 在目标平台运行搭建脚本，暴露大模型API
+4， 在我本地使用deepseek harness配置使用搭建的大模型API，我自己进行人手使用体验
+选定一个官方平台的qwen4-35b-a3b API, 也配置在deepseek harness， 让我自己人手使用体验
+5，选取官方平台的qwen4-35b-a3b的一些简单测评结果和脚本，也跑在自定义搭建的大模型API上， 生成测评结果进行对比
+6，维护环境，停止实例或者重启实例的操作
+7，清理测试环境
+
+脚本层次设计:
+第一层应该要严格一一对应原始请求的设计步骤：
+00_prefligh.sh
+01_create_instance.sh
+02_setup_remote.sh
+03_manual_test.sh placeholder而已， 因为暂时都是手工测试，等有自动化的动作再实现实际动作
+04_benchmark.sh 对比自定义搭建的大模型，官方原版大模型， 或者其它的大模型
+05_maintain_instance.sh stop/start instance
+06_destroy_instance.sh 清理环境
+
+如果有一些子任务应该按照下面例子的规则编写：
+01_01_setup_instance.sh
+01_02_<其它可能资源的配置步骤， 例如vpc交换机，IAM access之类>.sh
+01_0x_model_to_oos.sh 默认不调用，除非用户指定参数显式要求
+02_01_make_uplaod_certs.sh
+02_02_trigger_dependency_reolve.sh
+这些子任务都是在全新setup使用的，如果实例已经存在的话，有些步骤是可以跳过的
+05_01_start_instance.sh
+05_02_stop_instance.sh
+
+
+过程遇到的问题:
+1. 公网100Mbps下载网速限制
+v，EIP配置按量计算，最多只能去到200Mbps，启动一个临时有本地nvmeSSD的ECS做下载的方案勉强接受，这个只有出公网流量才计费，赠送220GB/月的公网流量 (中国内地地域20GB/月，非中国内地地域200GB/月)，超出部分采用阶梯计费， 0.8元/G很贵
+x，EIP配置按带宽计算,单日几千元其，包月包年更贵，不用考虑
+x， EIP + 开通BGP专线共享带宽，按量收费的话最多去到2000Mbps，这个按进出公网流量的大头消费，也复用哪个220GB/月流量优惠，但是下载60GB的话超过20GB优惠， 40GBx0.8元要30+元做一个文件下载不划算
+？，可否使用函数式function实现下载功能到OSS暂存
+
+2. ESSD磁盘读写限制 220MB/s
+x，可以添加额外读写性能（性能预配置）到540MB/s甚至更高， 但是这个性能预配置即使机器离线了都收钱
+能否online即时配置是可以的， 但是连续两次调整预配置 IOPS 的时间间隔必须超过 1 小时
+。此外，同一块 ESSD AutoPL 云盘在 24 小时内最多只能变配 2 次预配置 IOPS 大小
+。如果您需要更频繁地应对业务波动，可以利用云盘默认开启的性能突发功能，该功能允许云盘在基准和预配置性能之外自动临时提升性能，不受上述 1 小时间隔的限制
+60 GB 数据以 220 MB/s 的速度加载，理论耗时约为 279 秒（约 4 分 39 秒）
+
+3. 模型文件有单CDN限速
+？，开启多线程多part下载
+
+
+
+
+表格
+
+| 项 | 值 |
+| --- | --- |
+| 实例 | `i-bp14tpg115agiz7r41hh`，`ecs.gn8ia.4xlarge`，cn-hangzhou-k，抢占（SpotAsPriceGo） |
+| 硬件 | AMD EPYC 9T34 16 核 / 123GiB / L20 **46GB** / 单盘 512G（可用 404G） |
+| 公网 | `47.114.58.176`，这是实例自带的 NAT 公网 IP，不是 EIP；这种实例不能绑 EIP，绑定会报 `EIP_CAN_NOT_ASSOCIATE_WITH_PUBLIC_IP` |
+| OSS | 桶内 35 个对象、42.6GB 都在 |
+
+**依赖重建：现有脚本可以使用，但另外修了三处**
+
+1. 安装完 vLLM 后启动服务时报 `FileNotFoundError: 'ninja'`：AWQ/marlin 和 flashinfer 的 JIT 会调用 ninja，但非登录 shell 的 PATH 里没有 venv/bin。已在 `03_serve.sh` 补上 PATH，并把 ninja 加入 `00_bootstrap.sh` 的依赖列表。
+2. 报 `CUDA compiler and CUDA toolkit headers are incompatible`：镜像中 `/usr/local/cuda` 指向 **12.8**，而 pip 安装的 torch 是 **cu130**，于是 flashinfer 用 12.8 的 nvcc 编译 13.0 的头文件。已让脚本自动对齐到 `CUDA_HOME=/usr/local/cuda-13.0`。
+3. `03_serve.sh` 后台分支在函数外写了 `local waited=0`，导致服务其实已经启动、脚本却提前退出，没人轮询服务是否就绪；已改成普通赋值。
+
+另外，`04_health_check.py` 只认 `reasoning_content`，而 vLLM 0.31 的字段叫 `reasoning`，现在两个都认。Python 3.11 的国内镜像全返回 404，已按设计回退到系统 3.10.12，vLLM 0.31 在 Python 3.10 上正常。
+
+**实测结果**
+
+- vLLM 0.31.0 / torch 2.13.0+cu130，**Qwen4 架构已注册**（`Qwen4ExpForCausalLM`、`Qwen4ExpForConditionalGeneration`、`Qwen4ExpMTP`）
+- 权重从 OSS 内网拉取：42.6GB **44 秒**完成，平均 1.03GB/s，不消耗公网流量
+- 加载约 170 秒，显存占用 39.9GB/46GB；健康检查：`/v1/models` ✓、非流式 1.7s ✓、流式 TTFT 0.05s ✓、reasoning ✓、tool_calls ✓（`get_weather({"city":"北京"})`）
+
+**两点需要你知道**
+
+- 实例在控制台挂的密钥对是 `gpu-test`，我手上没有它的私钥。我已额外把 `qwen4-20261212` 绑定到实例（就是 `~/.ssh/aliyun_qwen4` 对应的密钥），**绑定后需要重启一次才生效**，现在已重启并可连接。
+- 安全组 22 端口原本被脚本误开成 `0.0.0.0/0`，我已收紧为只放行你的出口 IP `191.40.2.217/32`；换网络或 IP 变动后先补规则，否则连不上。
+
+启动服务时要显式挂工具解析器：`TOOL_PARSER=qwen3_coder bash scripts/server/03_serve.sh awq`；不挂时带 `tools` 的请求会返回 400。完整流程和踩坑记录都在 `docs/12` 里。
+
+
+
+检查时实例确实已经开机，但 vLLM 没有运行（显存为 0、8000 端口未监听，日志里是上一次关机时的 shutdown），我用 `03_serve.sh` 重新启动了一次。之后我顺便把「从 OSS 加载」这件事验证完了，现在跑的就是这条路径：
+
+- 模型 `qwen4-35b-a3b`，显存占用 39.9 GiB，KV cache 11.59 GiB
+- 健康检查 **5/5**：非流式 2.3s、流式 TTFT 0.05s、reasoning 正常、`tool_calls` 正确解析出 `get_weather({"city":"北京"})`
+- 权重来自 `/mnt/oss`（ossfs 2.0 只读挂载的 OSS 桶），本地 `/data/models` 目前还没删，想留个兜底
+
+**三条路线的实测对比：**
+
+表格
+
+| 路线 | 结果 | 权重加载 | 本机占盘 |
+| --- | --- | --- | --- |
+| 本地盘（基线） | 可用 | 冷盘 123s | 43 GiB |
+| `s3://` + vLLM `runai_streamer` | 不通 | — | 0 |
+| **ossfs 2.0 只读挂载** | **可用 5/5** | **94.65s** | **0** |
+
+`s3://` 这条路值得说明：vLLM 官方支持，OSS 的 S3 接口也能列出对象、也能拉 config.json（中间要先给 runai 的 Python 侧补一个虚拟主机寻址 —— 默认对自定义 endpoint 走 path 风格，OSS 会直接拒绝），但一进到权重流式读，libstreamer 就报 `File access error`，这是 OSS 的 S3 兼容接口和 Run:ai 的 C++ 客户端请求方式不匹配，我没有继续往下解决。
+
+ossfs 2.0 这条路一次就能跑通，而且**比冷盘还快**：`dd` 顺序读 2 GB 只用 1.43 s（≈1.5 GB/s 内网带宽），14 个 shard 加载 94.65 s。原因是内网到 OSS 的带宽比单块云盘高。
+
+**关于「SSD 太贵」，真正的成本主要在容量，不在模型：**
+
+表格
+
+| 配置 | 每天 | 每月 |
+| --- | --- | --- |
+| 现在：512 GiB ESSD PL1 | ≈25.8 元 | ≈785 元 |
+| 512 GiB PL0（在线降级，容量不变） | ≈12.9 元 | ≈392 元 |
+| **120 GiB PL0（推荐）** | **≈3.0 元** | **≈92 元** |
+
+单价是 PL1 0.0021 元 / GiB・小时、PL0 0.00105 元 / GiB・小时[阿里云帮助中心](https://help.aliyun.com/zh/ecs/block-storage-devices)。既然权重能全程留在 OSS，盘里只剩系统和 venv（约 20 GiB），**120 GiB 就够，月成本从 785 直接降到 92**。停机状态下，这台机器只有这一项还在烧钱。
+
+
+scripts/
+  00_preflight.sh            # 入口：只做参数解析和调度
+  01_create_instance.sh
+  02_setup_remote.sh
+  03_manual_test.sh          # placeholder 也保留入口
+  04_benchmark.sh
+  05_maintain_instance.sh
+  06_destroy_instance.sh
+  00/ 01/ 02/ 03/ 04/ 05/ 06/   # 各层内部子步骤，文件名带层级前缀
+  _lib/                       # 公共函数、云 API 封装、状态读写
